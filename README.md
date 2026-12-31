@@ -24,7 +24,7 @@ Open `index.html` in a browser, or run `npm start` and go to http://localhost:80
 
 1. Open Settings, then Pages.
 2. Choose Deploy from a branch, then `main` and `/ (root)`, and save.
-3. The site appears at https://apilkc.github.io/afterdisaster/ after a minute or two.
+3. The site appears at https://apil.com.np/afterdisaster/ after a minute or two.
 
 If you rename the repository, update the two `og:` addresses at the top of `index.html`. LinkedIn and Facebook use them for the preview.
 
