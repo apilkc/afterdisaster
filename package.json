@@ -1,0 +1,8 @@
+{
+  "name": "afterdisaster",
+  "version": "2.0.0",
+  "private": true,
+  "description": "A visual history of US disaster housing recovery policy, 1803 to 2026",
+  "scripts": { "start": "node server.js", "check": "node tools/check.mjs", "check-links": "node tools/check.mjs --links" },
+  "engines": { "node": ">=20" }
+}
