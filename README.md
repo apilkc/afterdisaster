@@ -16,6 +16,8 @@ Each disaster and law has one record in `js/data.js`. The thread, map, list and 
 
 After an edit, run `npm run check`. It finds broken record links and counts in the text that no longer match. `npm run check-links` also tests every outside link.
 
+Then change the `?v=` date on the CSS and JS links in `index.html`. That makes returning visitors get the new files at once.
+
 ## Run it
 
 Open `index.html` in a browser, or run `npm start` and go to http://localhost:8080. There is nothing to install and no build step.
