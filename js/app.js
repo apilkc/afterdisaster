@@ -172,8 +172,13 @@ $('official').innerHTML = OFFICIAL_SOURCES.map(([q, name, url]) => `<li><b>${esc
 $('reading').innerHTML = READING.map(([topic, items]) => `<div><h4>${esc(topic)}</h4>${items.map(([t, who, url]) => `<p>${link([t, url])}<span>${esc(who)}</span></p>`).join('')}</div>`).join('');
 
 $('glossary').innerHTML = GLOSSARY.map(([word, text]) => `<div><dt>${esc(word)}</dt><dd>${esc(text)}</dd></div>`).join('');
-const most = Math.max(...HUD_MONEY.map(m => m.amount));
-$('hud').innerHTML = HUD_MONEY.map(m => `<div class="m-row"><div><b>${esc(m.label)}</b><small>${esc(m.year)}. ${link(m.src)}</small></div><div class="m-track"><i style="width:${m.amount / most * 100}%"></i><span${m.amount ? '' : ' class="none"'}>${m.amount >= 1 ? '$' + m.amount + ' billion' : m.amount ? '$45 million' : 'Nothing yet, December 2026'}</span></div></div>`).join('');
+const dollars = m => !m.amount ? 'No HUD recovery grant yet, December 2026' : (m.atLeast ? 'At least ' : '') + (m.amount < 1 ? `$${m.amount * 1000} million` : `$${m.amount} billion`);
+function moneyBars(id, rows) {
+  const most = Math.max(...rows.map(m => m.amount));
+  $(id).innerHTML = rows.map(m => `<div class="m-row"><div><b>${esc(m.label)}</b><small>${esc(m.year)}${m.src ? '. ' + link(m.src) : ''}</small></div><div class="m-track"><i style="width:${m.amount / most * 100}%"></i><span${m.amount ? '' : ' class="none"'}>${dollars(m)}</span></div></div>`).join('');
+}
+moneyBars('hud', HUD_MONEY);
+moneyBars('all-money', ALL_MONEY);
 
 select(current, false);
 if (document.fonts) document.fonts.ready.then(() => { drawThreads(); route(); }); else route();

@@ -77,7 +77,16 @@ const OFFICIAL_SOURCES = [
   ["What does the main disaster law say?","Stafford Act, Cornell Law School","https://www.law.cornell.edu/uscode/text/42/chapter-68"],
   ["What does the government's auditor say is broken?","GAO High-Risk List","https://files.gao.gov/reports/GAO-25-107743/index.html"],
   ["How is the 2026 housing law being carried out?","Bipartisan Policy Center tracker","https://bipartisanpolicy.org/hub/21st-century-road-to-housing-act-implementation-tracker/"],
-  ["Who is pushing for fairer housing recovery?","National Low Income Housing Coalition","https://nlihc.org/disaster-housing-coalition"]
+  ["Who is pushing for fairer housing recovery?","National Low Income Housing Coalition","https://nlihc.org/disaster-housing-coalition"],
+  ["How do I apply for help after a disaster?","DisasterAssistance.gov","https://www.disasterassistance.gov/"],
+  ["How does a disaster get declared?","FEMA: the steps","https://www.fema.gov/disaster/how-declared"],
+  ["Is my home in a flood zone?","FEMA Flood Map Service Center","https://msc.fema.gov/portal/home"],
+  ["What hazards does my county face?","FEMA planning tool, with the National Risk Index","https://www.fema.gov/emergency-managers/practitioners/resilience-analysis-and-planning-tool"],
+  ["Which neighborhoods may need more help?","CDC Social Vulnerability Index","https://www.atsdr.cdc.gov/place-health/php/svi/index.html"],
+  ["What storms have hit my county?","NOAA Storm Events Database","https://www.ncei.noaa.gov/access/storm-events-database/"],
+  ["How much has HUD given each state and city?","HUD grant history, October 2026","https://www.hud.gov/sites/default/files/CPD/documents/CDBG-DR/CDBG-DR-Grant-History-10-1-2026.pdf"],
+  ["Who received SBA disaster loans?","SBA disaster loan data","https://data.sba.gov/dataset/disaster-loan-data"],
+  ["Who studies disasters?","Natural Hazards Center, University of Colorado","https://hazards.colorado.edu/"]
 ];
 
 const READING = [
@@ -85,7 +94,8 @@ const READING = [
   ["Why does it take so long?",[["Understanding the Pace of HUD's Disaster Housing Recovery Efforts","Martín, Teles and DuBois, 2021","https://doi.org/10.1080/10511482.2021.1875258"],["Rebuilding housing in New Orleans: the Road Home Program","Green and Olshansky, 2012","https://doi.org/10.1080/10511482.2011.624530"],["Block grants after the 2017 and 2018 disasters","GAO, 2022","https://www.gao.gov/products/gao-23-105295"],["Did recovery grants slow rent growth?","An and co-authors, Cityscape, 2024","https://www.huduser.gov/portal/periodicals/cityscape/vol26num3/ch8.pdf"]]],
   ["How did the federal role grow?",[["The Evolution of the Federal Role in Supporting Community Recovery","Olshansky and Johnson, 2014","https://doi.org/10.1080/01944363.2014.967710"],["Catastrophe Is Not the End but the Beginning","Finn","https://commons.library.stonybrook.edu/cgi/viewcontent.cgi?article=1013&context=somas_articles"],["Troubled Waters: the flood insurance program in history","Knowles and Kunreuther, 2014","https://doi.org/10.1017/S0898030614000153"]]],
   ["What about cities, renters and moving away?",[["Density and Disaster: housing in high-density cities","Been, Ellen and Weselcouch, 2014","https://doi.org/10.1080/01944363.2014.990788"],["Managed retreat through voluntary buyouts","Mach et al., 2019","https://doi.org/10.1126/sciadv.aax8995"],["Social justice and US buyout programs","Siders, 2018","https://doi.org/10.1007/s10584-018-2272-5"],["Planning for Disaster Recovery: planner perspectives","Meyer et al., 2024","https://doi.org/10.1080/01944363.2024.2367031"]]],
-  ["Books for a general reader",[["Katrina: A History, 1915 to 2015","Andy Horowitz, 2020","https://doi.org/10.4159/9780674246782"],["Underwater: loss, flood insurance and climate change","Rebecca Elliott, 2021","https://doi.org/10.7312/elli19026"],["The Disaster Experts","Scott Gabriel Knowles, 2011","https://doi.org/10.9783/9780812207996"],["The Sympathetic State: disaster relief and the welfare state","Michele Landis Dauber, 2012","https://doi.org/10.7208/chicago/9780226923505.001.0001"],["Disaster Hits Home: urban housing recovery","Mary Comerio, 1998","https://doi.org/10.1525/9780520918726"]]]
+  ["Books: the big picture",[["Acts of God: the unnatural history of natural disaster","Ted Steinberg, 2000, second edition 2006","https://global.oup.com/academic/product/acts-of-god-9780195309683"],["Disasters and Democracy: the politics of extreme natural events","Rutherford Platt, 1999","https://press.princeton.edu/books/paperback/9781559636964/disasters-and-democracy"],["The Sympathetic State: disaster relief and the welfare state","Michele Landis Dauber, 2012","https://doi.org/10.7208/chicago/9780226923505.001.0001"],["The Disaster Experts","Scott Gabriel Knowles, 2011","https://doi.org/10.9783/9780812207996"],["Disaster Hits Home: urban housing recovery","Mary Comerio, 1998","https://doi.org/10.1525/9780520918726"],["After Great Disasters: recovery in six countries (free)","Johnson and Olshansky, 2017","https://www.lincolninst.edu/publications/books/after-great-disasters"],["Underwater: loss, flood insurance and climate change","Rebecca Elliott, 2021","https://doi.org/10.7312/elli19026"]]],
+  ["Books: people and places",[["Rising Tide: the 1927 Mississippi flood","John M. Barry, 1997","https://www.simonandschuster.com/books/Rising-Tide/John-M-Barry/9780684840024"],["Katrina: A History, 1915 to 2015","Andy Horowitz, 2020","https://doi.org/10.4159/9780674246782"],["Clear as Mud: planning the rebuilding of New Orleans","Olshansky and Johnson, 2010","https://www.routledge.com/Clear-as-Mud-Planning-for-the-Rebuilding-of-New-Orleans/Olshansky-Johnson/p/book/9781932364804"],["Markets of Sorrow, Labors of Faith: profit and charity after Katrina","Vincanne Adams, 2013","https://www.dukeupress.edu/markets-of-sorrow-labors-of-faith"],["The Great Escape: forced labor on the Gulf Coast after Katrina","Saket Soni, 2023","https://www.hachettebookgroup.com/titles/saket-soni/the-great-escape/9781643755755/"],["The Great Displacement: climate change and migration","Jake Bittle, 2023","https://www.simonandschuster.com/books/The-Great-Displacement/Jake-Bittle/9781982178260"]]]
 ];
 
 const GLOSSARY = [
@@ -96,17 +106,42 @@ const GLOSSARY = [
   ["Clear title","Legal proof of who owns a home. It is often missing when a house passes down through a family without a will."],
   ["Buyout","A government purchase of a home in a risky place. The house comes down and the land stays open."],
   ["Mitigation","Work that lowers the damage from the next disaster, such as raising a house or a road."],
-  ["Supplemental","A special spending bill, passed outside the normal budget. It is how most rebuilding money has reached HUD."]
+  ["Supplemental","A special spending bill, passed outside the normal budget. It is how most rebuilding money has reached HUD."],
+  ["Stafford Act","The main federal disaster law, from 1988. It sets out when the president can declare a disaster and what FEMA can pay for."],
+  ["Disaster Relief Fund","FEMA's main account for disasters. Congress adds to it every year, and again when it runs low."],
+  ["Preliminary damage assessment","The first count of damage, done by local, state and FEMA teams. It helps decide whether a place gets a declaration."],
+  ["Public assistance","FEMA money for governments and some nonprofits, to clear debris and repair roads, schools and other public buildings."],
+  ["Cost share","The part of the bill that states and towns must pay. FEMA usually covers at least 75% of public repairs."],
+  ["Unmet need","The loss that is left after insurance, FEMA and loans. HUD uses it to decide how much each place gets."],
+  ["Action plan","The plan a state or city must write, and open to public comment, before it can spend HUD recovery money."],
+  ["Low and moderate income","A household earning 80% or less of the local median. HUD usually wants 70% of recovery money to help this group, though it has sometimes lowered that to 50%."],
+  ["National Flood Insurance Program","Federal flood insurance, sold only in towns that agree to control building in flood zones. Most home insurance does not cover floods."],
+  ["100-year flood","A flood with a 1% chance of happening in any year. It can happen two years in a row."],
+  ["Substantial damage","When repairs would cost half or more of what a building in a flood zone was worth. The owner must then meet current flood rules, which can mean raising the house."],
+  ["Managed retreat","Moving people and buildings away from danger for good, in a planned way. Buyouts are one tool."]
 ];
 
-// What Congress sent to HUD for rebuilding, in billions, as passed. Not adjusted for inflation.
+// HUD disaster recovery grants, in billions, grouped from HUD's grant history of October 1, 2026. Not adjusted for inflation.
 const HUD_MONEY = [
-  {"label":"Andrew and two other storms","year":"1993","amount":0.045,"src":["HUD","https://www.huduser.gov/portal/pdredge/pdr-edge-pdrat50-012324.html"]},
-  {"label":"Katrina, Rita and Wilma","year":"2005 on","amount":19.7,"src":["HUD","https://www.huduser.gov/portal/pdredge/pdr-edge-pdrat50-012324.html"]},
-  {"label":"Sandy and other disasters","year":"2013","amount":16,"src":["CRS","https://www.everycrsreport.com/reports/R46475.html"]},
-  {"label":"Harvey, Irma, Maria and others","year":"2017 to 2019","amount":35.4,"src":["CRS","https://www.everycrsreport.com/reports/R46475.html"]},
-  {"label":"Helene and other 2023 and 2024 disasters","year":"2024","amount":12.1,"src":["GAO","https://www.gao.gov/products/gao-25-107603"]},
+  {"label":"Andrew and other 1990s disasters","year":"1992 to 1999","amount":1.8},
+  {"label":"World Trade Center","year":"2001","amount":3.5},
+  {"label":"Katrina, Rita and Wilma","year":"2005","amount":19.7},
+  {"label":"Hurricane Ike and Midwest floods","year":"2008","amount":6.5},
+  {"label":"Other disasters","year":"2003, 2010 and 2011","amount":0.65},
+  {"label":"Sandy and other disasters","year":"2011 to 2013","amount":15.2},
+  {"label":"Louisiana floods and other disasters","year":"2015 and 2016","amount":2.9},
+  {"label":"Harvey, Irma, Maria and others","year":"2017","amount":19.9},
+  {"label":"Reducing future risk after disasters","year":"2015 to 2018","amount":16.1},
+  {"label":"Florence, western fires and others","year":"2018 and 2019","amount":3.5},
+  {"label":"Laura, Ida, Ian and others","year":"2020 to 2022","amount":9.8},
+  {"label":"Helene, Maui and others","year":"2023 and 2024","amount":12.1},
   {"label":"Los Angeles fires","year":"2025","amount":0,"src":["Senator Padilla","https://www.padilla.senate.gov/newsroom/press-releases/padilla-secures-commitment-from-senate-leadership-to-vote-on-disaster-aid-next-congress/"]}
+];
+
+// Scale: HUD recovery grants beside all federal disaster money, in billions.
+const ALL_MONEY = [
+  {"label":"All federal disaster money","year":"Fiscal years 2015 to 2025","amount":580.5,"atLeast":true,"src":["GAO","https://files.gao.gov/reports/GAO-26-107894/index.html"]},
+  {"label":"HUD recovery grants","year":"Same years","amount":64.4,"src":["HUD","https://www.hud.gov/sites/default/files/CPD/documents/CDBG-DR/CDBG-DR-Grant-History-10-1-2026.pdf"]}
 ];
 
 // Links from the first version of this site still work.

@@ -114,7 +114,7 @@ input,select{font-size:17px;height:46px;padding:0 12px;border:2px solid var(--in
 
 .m-row{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:16px;align-items:center;padding:9px 0;border-top:1px solid var(--line);font:16px/1.25 Archivo,Arial,sans-serif}
 .m-row b,.m-row small{display:block}.m-row small{color:var(--soft);font-size:14px;margin-top:2px}
-.m-track{display:flex;align-items:center;gap:10px;padding-right:110px}.m-track i{height:34px;background:var(--blue);min-width:2px;flex:none}.m-track span{white-space:nowrap;font-weight:600;flex:none}.m-track .none{background:var(--open);color:#000;padding:6px 10px}
+.m-track{display:flex;align-items:center;gap:10px;padding-right:110px}.m-track i{height:34px;background:var(--blue);min-width:2px;flex:none}.m-track span{white-space:nowrap;font-weight:600;flex:none}.m-track .none{background:var(--open);color:#000;padding:6px 10px;white-space:normal;flex:0 1 auto;margin-right:-110px}#all-money .m-track{padding-right:185px}
 .money-bars{margin:20px 0}
 .glossary{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:22px 40px;margin:0}.glossary dt{font:700 18px/1.2 Archivo,Arial,sans-serif;margin-bottom:4px}.glossary dd{margin:0;font-size:16px;line-height:1.45}
 @media(max-width:860px){.m-row{grid-template-columns:1fr;gap:6px}}
