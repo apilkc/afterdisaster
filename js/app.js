@@ -86,8 +86,8 @@ const HOMES = [
     insurance: null, fema: 'Up to $46,400 for housing, and $46,400 for other needs', sba: 'Up to $500,000, if credit allows', hud: ['yes', 'Grants, mostly for lower incomes'] },
   { label: 'Renter', text: 'A renter can get rent and money for belongings. Whether the building comes back is the landlord’s decision.',
     insurance: ['maybe', 'Only with a renter’s policy'], fema: 'Rent and other needs', sba: 'Up to $100,000 for belongings', hud: ['maybe', 'Goes to buildings, not to tenants'] },
-  { label: 'Family home, no clear deed', text: 'Since 2021 FEMA has accepted a written declaration of ownership. The later, larger grants often do not.',
-    insurance: null, fema: 'Accepts a written declaration', sba: 'House loans usually need proof of ownership', sbaMaybe: true, hud: ['maybe', 'Often needs clear title first'] },
+  { label: 'Family home, no clear deed', text: 'Since 2021 FEMA has accepted a written declaration of ownership. For the later, larger grants, the rule depends on where you live.',
+    insurance: null, fema: 'Accepts a written declaration', sba: 'Can count owners without legal title. Larger loans may need collateral', sbaMaybe: true, hud: ['maybe', 'Proof of ownership rules vary by place'] },
 ];
 const bar = (from, to, kind, text) => `<div class="g-bar${kind === 'maybe' ? ' maybe' : ''}" style="left:${from / MONTHS * 100}%;width:${(to - from) / MONTHS * 100}%"><em>${esc(text)}</em></div>`;
 const row = (name, note, track) => `<div class="g-row"><div><b>${name}</b><small>${esc(note)}</small></div><div class="g-track">${track}</div></div>`;
@@ -99,7 +99,7 @@ function showHome(i) {
     row('Insurance', h.insurance ? h.insurance[1] : 'No policy, no payment', h.insurance ? bar(0, 3, h.insurance[0], 'First 3 months') : '<span class="g-none">Nothing</span>') +
     row('FEMA', h.fema, bar(0, 18, 'yes', 'Ends at month 18')) +
     row('SBA loan', h.sba, bar(1, 6, h.sbaMaybe ? 'maybe' : 'yes', 'A debt, repaid over up to 30 years')) +
-    row('The gap', 'FEMA has left. The home is not finished.', `<div class="g-gap" style="left:${18 / MONTHS * 100}%;width:${(46 - 18) / MONTHS * 100}%">About 28 months</div>`) +
+    row('The gap', 'Illustration: after FEMA’s limit, before the average finish', `<div class="g-gap" style="left:${18 / MONTHS * 100}%;width:${(46 - 18) / MONTHS * 100}%">About 28 months</div>`) +
     row('HUD grants', h.hud[1], bar(16, 46, h.hud[0], '')) +
     `<div class="g-row g-axis"><div></div><div class="g-track">${[0, 12, 18, 24, 36, 48].map(m => `<span style="left:${m / MONTHS * 100}%">${m === 0 ? 'Declared' : m === 48 ? 'Month 48' : m}</span>`).join('')}</div></div>`;
 }

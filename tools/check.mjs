@@ -11,7 +11,7 @@ for (const [, list] of html.matchAll(/data-at="([^"]+)"/g)) list.split(',').forE
 for (const l of LAWS) for (const [id] of l.from) need(ids.has(id), `${l.id} points to a missing disaster: ${id}`);
 for (const r of [...DISASTERS, ...LAWS]) need(r.src.length, `${r.id} has no source`);
 const linked = LAWS.filter(l => l.from.length).length;
-need(html.includes(`Of ${LAWS.length} turning points, ${linked} trace back`), `Update the pattern text: ${LAWS.length} laws, ${linked} linked`);
+need(html.includes(`Of the ${LAWS.length} changes here, ${linked} connect to a disaster`), `Update the pattern text: ${LAWS.length} laws, ${linked} linked`);
 need(LAWS.filter(l => l.from.some(f => f[1] === 'direct')).length === 8, 'Update "Only eight were a direct answer"');
 need(html.includes(`These ${DISASTERS.length} disasters`), `Update the explorer text: ${DISASTERS.length} disasters`);
 
