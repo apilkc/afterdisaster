@@ -80,9 +80,9 @@ document.querySelectorAll('.turn figure').forEach(fig => {
 /* ---------- One household ---------- */
 const MONTHS = 48;
 const HOMES = [
-  { label: 'Owner with insurance', text: 'Insurance pays first. Other programs must subtract what it paid. Flood damage needs its own policy.',
+  { label: 'Owner with insurance', text: 'Insurance pays first, and other programs subtract whatever it paid. Most home policies do not cover floods, so that takes a separate one.',
     insurance: ['yes', 'Pays first, if the policy covers the cause'], fema: 'Uninsured basics only', sba: 'Up to $500,000 for the house', hud: ['maybe', 'If a gap is left'] },
-  { label: 'Owner without insurance', text: 'FEMA makes a home safe to live in. It does not rebuild it. After that the choice is a loan, or a long wait.',
+  { label: 'Owner without insurance', text: 'FEMA pays to make a home safe to live in, which is a long way short of rebuilding it. To go further, an owner can borrow or wait for a grant.',
     insurance: null, fema: 'Up to $46,400 for housing, and $46,400 for other needs', sba: 'Up to $500,000, if credit allows', hud: ['yes', 'Grants, mostly for lower incomes'] },
   { label: 'Renter', text: 'A renter can get rent and money for belongings. Whether the building comes back is the landlord’s decision.',
     insurance: ['maybe', 'Only with a renter’s policy'], fema: 'Rent and other needs', sba: 'Up to $100,000 for belongings', hud: ['maybe', 'Goes to buildings, not to tenants'] },
