@@ -14,7 +14,7 @@
 <meta property="og:image" content="https://apil.com.np/afterdisaster/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/styles.css?v=2027-01-02">
+<link rel="stylesheet" href="css/styles.css?v=2027-01-02b">
 </head>
 <body>
 <a class="skip" href="#pattern">Skip to content</a>
@@ -83,6 +83,19 @@
     <h2>Eight times the rules changed</h2>
     <p>I think two of these eight changes, in 1979 and 2003, made long-term recovery harder.</p>
   </div>
+
+  <!-- Scrolling inside this box changes the chapter beside one fixed map. Scrolling outside it moves the page. See "Story" in app.js.
+       Without JavaScript, or with reduced motion, they stay a plain vertical list. -->
+  <div id="run" role="group" aria-label="Eight chapters. Scroll inside this box to move through them.">
+  <div id="reel">
+  <div class="stage" id="stage">
+  <div class="stage-bar">
+    <div class="dates" id="dates" role="group" aria-label="Choose a chapter"></div>
+    <a class="down" href="#money" aria-label="Skip down to the next section"><span>Skip down</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3V16M4 10l6 6 6-6"/></svg></a>
+  </div>
+  <figure id="story-map"></figure>
+  <div class="view" id="view">
+  <div class="track" id="track">
 
   <article class="turn" id="turn-1927">
     <figure data-states="Mississippi,Louisiana,Arkansas,Tennessee,Kentucky,Illinois,Missouri" data-at="map-1927-mississippi"></figure>
@@ -181,6 +194,12 @@
       <p class="more">Records: <a href="#map-2025-la-fires">the fires</a>, <a href="#pol-2026">the July act</a>, <a href="#pol-2026-intake">the December act</a>. Read: <a href="https://www.everycrsreport.com/reports/R49354.html">Congressional Research Service</a>, <a href="https://www.padilla.senate.gov/newsroom/press-releases/padilla-secures-commitment-from-senate-leadership-to-vote-on-disaster-aid-next-congress/">the December vote</a>.</p>
     </div>
   </article>
+
+  </div>
+  </div>
+  </div>
+  </div>
+  </div>
 </section>
 
 <section id="money" class="band">
@@ -261,8 +280,8 @@
 </section>
 </main>
 
-<script src="js/states.js?v=2027-01-02"></script>
-<script src="js/data.js?v=2027-01-02"></script>
-<script src="js/app.js?v=2027-01-02"></script>
+<script src="js/states.js?v=2027-01-02b"></script>
+<script src="js/data.js?v=2027-01-02b"></script>
+<script src="js/app.js?v=2027-01-02b"></script>
 </body>
 </html>

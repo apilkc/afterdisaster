@@ -77,6 +77,94 @@ document.querySelectorAll('.turn figure').forEach(fig => {
       return `<circle class="pin" cx="${x}" cy="${y}" r="${r}"/><text x="${inInset ? 984 : left ? x - r - 7 : x + r + 7}" y="${inInset ? 520 : y + 7}" text-anchor="${left ? 'end' : 'start'}">${esc(d.short)}</text>`; }).join('') + '</svg>';
 });
 
+/* ---------- Story: a box with its own scrolling ----------
+   #run is the box and scrolls by itself. #reel is the tall strip inside it, and #stage sticks in view.
+   Each chapter rests, scrolls its own text if it is taller than the box, then fades to the next.
+   The fade itself is in styles.css (.turn.now, .turn.past).
+   REST is how far to scroll before the chapter changes, as a share of the box height. */
+const REST = .5;
+const turns = [...document.querySelectorAll('.turn')];
+const clamp = (n, low, high) => Math.min(high, Math.max(low, n));
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+let starts = [], extra = [], rest = 0, total = 0, chapter = -1;
+const sliding = () => $('run').classList.contains('slides');
+
+$('dates').innerHTML = turns.map((t, i) => `<button type="button" data-n="${i}">${t.id.slice(5) === '1927' ? 1927 : parseInt(t.querySelector('.year').textContent)}</button>`).join('');
+
+function measureStory() {
+  // Too short a window, or a reader who prefers less motion, gets the plain vertical list.
+  $('run').classList.toggle('slides', !calm.matches && innerHeight >= 520);
+  $('run').tabIndex = sliding() ? 0 : -1; // lets arrow keys scroll the box
+  if (!sliding()) {
+    $('reel').style.height = '';
+    turns.forEach(t => { t.style.transform = ''; });
+    return;
+  }
+  const room = $('view').clientHeight;
+  rest = $('run').clientHeight * REST;
+  extra = turns.map(t => Math.max(0, t.offsetHeight - room));
+  total = 0;
+  starts = extra.map(e => { const at = total; total += rest + e; return at; });
+  $('reel').style.height = $('stage').offsetHeight + total + 'px';
+  moveStory();
+}
+function moveStory() {
+  if (!sliding()) return;
+  const y = clamp($('run').scrollTop, 0, total);
+  const now = starts.findLastIndex(s => s <= y), into = y - starts[now];
+  turns.forEach((t, n) => {
+    t.style.transform = `translateY(${-(n < now ? extra[n] : n > now ? 0 : clamp(into - rest / 2, 0, extra[n]))}px)`;
+    t.classList.toggle('now', n === now);
+    t.classList.toggle('past', n < now);
+  });
+  if (now === chapter) return;
+  chapter = now;
+  $('story-map').innerHTML = turns[now].querySelector('figure').innerHTML; // same map, new highlights
+  [...$('dates').children].forEach((b, n) => b.setAttribute('aria-current', n === now));
+}
+function goToChapter(n, down = 0) {
+  n = clamp(n, 0, turns.length - 1);
+  if (!sliding()) return turns[n].scrollIntoView();
+  $('run').scrollIntoView({ block: 'nearest' });
+  $('run').scrollTop = starts[n] + rest / 2 + clamp(down, 0, extra[n]);
+}
+$('dates').onclick = e => { const b = e.target.closest('button'); if (b) goToChapter(+b.dataset.n); };
+
+// Sideways swipes and trackpad moves work too.
+let touch = null;
+$('stage').addEventListener('touchstart', e => { touch = e.touches.length === 1 ? e.touches[0] : null; }, { passive: true });
+$('stage').addEventListener('touchend', e => {
+  if (!touch || !sliding()) return;
+  const dx = e.changedTouches[0].clientX - touch.clientX, dy = e.changedTouches[0].clientY - touch.clientY;
+  if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) goToChapter(chapter + (dx < 0 ? 1 : -1));
+  touch = null;
+});
+$('run').addEventListener('wheel', e => {
+  if (!sliding() || e.ctrlKey) return;
+  if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
+    e.preventDefault();
+    $('run').scrollTop += e.deltaX;
+    return;
+  }
+  // If part of the box is still off screen, move the page first, so the whole box shows before chapters change.
+  const box = $('run').getBoundingClientRect(), down = e.deltaY > 0;
+  const hidden = down ? box.bottom - innerHeight : box.top - document.querySelector('.top').offsetHeight;
+  if (down ? hidden > 1 : hidden < -1) {
+    e.preventDefault();
+    scrollBy({ top: down ? Math.min(e.deltaY, hidden + 16) : Math.max(e.deltaY, hidden - 16), behavior: 'instant' });
+  }
+}, { passive: false });
+// Tabbing to a link in a chapter that is out of view brings it into view.
+$('track').addEventListener('focusin', e => {
+  if (!sliding() || !e.target.matches(':focus-visible')) return;
+  const n = turns.indexOf(e.target.closest('.turn')), at = e.target.getBoundingClientRect(), view = $('view').getBoundingClientRect();
+  if (n !== chapter || at.top < view.top || at.bottom > view.bottom) goToChapter(n, at.top - turns[n].getBoundingClientRect().top - view.height / 2);
+});
+$('run').addEventListener('scroll', moveStory, { passive: true });
+addEventListener('resize', measureStory);
+calm.addEventListener('change', measureStory);
+measureStory();
+
 /* ---------- One household ---------- */
 const MONTHS = 48;
 const HOMES = [
@@ -164,6 +252,7 @@ function route() {
   if (disasters[id] || laws[id]) { $('q').value = ''; $('kind').value = 'all'; select(id, true); }
   else if (/^(prog|gate|gov)-/.test(id)) $('money').scrollIntoView();
   else if (/^ref-/.test(id)) $('sources').scrollIntoView();
+  else if (/^turn-/.test(id)) { const n = turns.findIndex(t => t.id === id); if (n >= 0) goToChapter(n); }
 }
 addEventListener('hashchange', route);
 
@@ -181,5 +270,5 @@ moneyBars('hud', HUD_MONEY);
 moneyBars('all-money', ALL_MONEY);
 
 select(current, false);
-if (document.fonts) document.fonts.ready.then(() => { drawThreads(); route(); }); else route();
+if (document.fonts) document.fonts.ready.then(() => { drawThreads(); measureStory(); route(); }); else route();
 }

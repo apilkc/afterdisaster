@@ -58,7 +58,7 @@ figure svg{display:block;width:100%;height:auto}
 .pin{fill:var(--blue);fill-opacity:.82;stroke:var(--bg);stroke-width:1.5}
 .map text{fill:var(--ink);font-weight:600;font-size:15px;paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
 .inset{stroke:var(--line);stroke-width:1.5;fill:none}.map .scale{stroke:var(--ink);stroke-width:2;fill:none}.map .scale-t{font-size:12.5px;font-weight:500}
-.turn .map text{font-size:24px}.turn .map .scale-t{font-size:19px}
+.turn .map text,#story-map .map text{font-size:24px}.turn .map .scale-t,#story-map .map .scale-t{font-size:19px}
 
 .who{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
 .who button{border:2px solid var(--ink);background:none;color:inherit;font-size:17px;font-weight:600;padding:10px 16px;min-height:44px;cursor:pointer}.who button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
@@ -118,3 +118,40 @@ input,select{font-size:17px;height:46px;padding:0 12px;border:2px solid var(--in
 .money-bars{margin:20px 0}
 .glossary{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:22px 40px;margin:0}.glossary dt{font:700 18px/1.2 Archivo,Arial,sans-serif;margin-bottom:4px}.glossary dd{margin:0;font-size:16px;line-height:1.45}
 @media(max-width:860px){.m-row{grid-template-columns:1fr;gap:6px}}
+
+/* Story: app.js adds .slides, which turns #run into a box with its own scrolling. Chapters fade in and out inside it. */
+.stage-bar,#story-map{display:none}
+.slides{--air:32px;--side:28px;--box:min(calc(100svh - 120px),860px)}
+#run.slides{height:var(--box);border:3px solid var(--ink);overflow:hidden auto;scrollbar-width:thin;scrollbar-color:var(--soft) transparent}
+.slides .stage{position:sticky;top:0;height:calc(var(--box) - 6px);display:grid;grid-template:auto minmax(0,1fr)/minmax(0,6fr) minmax(0,5fr);column-gap:48px;overflow:clip}
+.slides .stage-bar{grid-column:1/-1;display:flex;align-items:center;gap:16px;border-bottom:3px solid var(--ink);background:var(--bg)}
+.dates{display:flex;flex:1}
+.dates button{flex:1;min-height:48px;padding:0;border:0;background:none;color:var(--soft);font-size:17px;font-weight:600;cursor:pointer}
+.dates button:hover{color:var(--ink);text-decoration:underline}
+.dates button[aria-current=true]{background:var(--ink);color:var(--bg)}
+.down{display:flex;align-items:center;justify-content:center;gap:8px;min-width:44px;min-height:48px;font:600 16px/1 Archivo,Arial,sans-serif;text-decoration:none;white-space:nowrap}.down:hover{text-decoration:underline}
+.down svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.5}
+.slides #story-map{display:block;margin:0;padding:var(--air) 0 0 var(--side)}
+#story-map .lit{animation:light .5s}#story-map .pin,#story-map text:not(.scale-t){animation:appear .5s}
+@keyframes light{from{fill:var(--land)}}
+@keyframes appear{from{opacity:0}}
+.slides .view{overflow:clip;touch-action:pan-y pinch-zoom;padding-right:var(--side)}
+.slides .track{display:grid;align-items:start}
+.slides .turn{display:block;grid-area:1/1;border:0;padding:var(--air) 0 32px;opacity:0;translate:48px;pointer-events:none;transition:opacity .2s,translate .3s}
+.slides .turn.past{translate:-48px}
+.slides .turn.now{opacity:1;translate:0;pointer-events:auto;transition:opacity .4s .15s,translate .4s .15s}
+.slides .turn figure{display:none}
+@media(max-width:860px){
+ .slides{--air:14px;--side:14px}
+ .slides .stage{grid-template:auto auto minmax(0,1fr)/minmax(0,1fr)}
+ .slides #story-map{padding-right:var(--side)}.slides .view{padding-left:var(--side)}
+ #story-map svg{max-height:24svh}
+ .slides .stage-bar{gap:6px}.dates button{font-size:13px;font-stretch:75%}.down span{display:none}
+}
+@media print{
+ #run,#reel{height:auto!important;overflow:visible!important;border:0!important}
+ .slides .turn{opacity:1!important;translate:none!important}
+ .slides .stage,.slides .track{display:block;position:static;height:auto;overflow:visible;transform:none!important}
+ .slides .stage-bar,.slides #story-map{display:none}
+ .slides .view{overflow:visible}.slides .turn{transform:none!important}.slides .turn figure{display:block}
+}
